@@ -1,0 +1,1204 @@
+{
+  "title": "System Design Flash Cards",
+  "version": 1,
+  "topics": [
+    {
+      "id": "fundamentals",
+      "name": "Fundamentals",
+      "icon": "🧱",
+      "cards": [
+        {
+          "id": "fundamentals-01",
+          "question": "What is system design?",
+          "answer": "Defining the components, data flow and interfaces of a system so it meets functional and non-functional requirements."
+        },
+        {
+          "id": "fundamentals-02",
+          "question": "Functional vs non-functional requirements?",
+          "answer": "Functional: what the system does (post a tweet). Non-functional: how well it does it (latency, availability, scale, security)."
+        },
+        {
+          "id": "fundamentals-03",
+          "question": "Latency vs throughput?",
+          "answer": "Latency is the time for one request. Throughput is how many requests are handled per unit of time."
+        },
+        {
+          "id": "fundamentals-04",
+          "question": "Availability vs reliability?",
+          "answer": "Availability: the system is up and responding. Reliability: it behaves correctly over time. A system can be up but returning wrong results."
+        },
+        {
+          "id": "fundamentals-05",
+          "question": "What do p50, p95 and p99 mean?",
+          "answer": "Percentile latency. p99 = 99% of requests are faster than this value. Tail percentiles expose slow experiences that averages hide."
+        },
+        {
+          "id": "fundamentals-06",
+          "question": "High-level vs low-level design?",
+          "answer": "HLD: services, databases, data flow. LLD: classes, schemas, method contracts and algorithms inside a component."
+        },
+        {
+          "id": "fundamentals-07",
+          "question": "Steps to answer a design interview?",
+          "answer": "1) Clarify requirements 2) Estimate scale 3) Define APIs 4) Data model 5) High-level design 6) Deep dive 7) Bottlenecks and trade-offs."
+        },
+        {
+          "id": "fundamentals-08",
+          "question": "What is a single point of failure?",
+          "answer": "A component whose failure takes down the whole system. Remove it with redundancy and failover."
+        }
+      ]
+    },
+    {
+      "id": "scalability",
+      "name": "Scalability",
+      "icon": "📈",
+      "cards": [
+        {
+          "id": "scalability-01",
+          "question": "Vertical vs horizontal scaling?",
+          "answer": "Vertical: a bigger machine (simple, has a ceiling). Horizontal: more machines (elastic, needs distribution)."
+        },
+        {
+          "id": "scalability-02",
+          "question": "Why prefer stateless services?",
+          "answer": "Any instance can serve any request, so you can add, remove or replace instances freely. Keep state in a database or cache."
+        },
+        {
+          "id": "scalability-03",
+          "question": "What is autoscaling?",
+          "answer": "Adding or removing instances automatically based on metrics such as CPU, request rate or queue length."
+        },
+        {
+          "id": "scalability-04",
+          "question": "What are sticky sessions?",
+          "answer": "Routing a client to the same server every time. Simple, but causes uneven load and loses sessions when that server dies."
+        },
+        {
+          "id": "scalability-05",
+          "question": "What does Amdahl's law say?",
+          "answer": "Speed-up from parallelism is limited by the part of the work that must run serially."
+        },
+        {
+          "id": "scalability-06",
+          "question": "What is a hot spot?",
+          "answer": "A node or key receiving far more traffic than the others. Fix with better partition keys, key splitting or caching."
+        },
+        {
+          "id": "scalability-07",
+          "question": "How do you scale reads vs writes?",
+          "answer": "Reads: caching, read replicas, CDN. Writes: sharding, batching, queues, write-optimised stores."
+        },
+        {
+          "id": "scalability-08",
+          "question": "What is backpressure?",
+          "answer": "A slow consumer signals producers to slow down, or excess work is rejected, so queues do not grow without limit."
+        }
+      ]
+    },
+    {
+      "id": "load-balancing",
+      "name": "Load Balancing",
+      "icon": "⚖️",
+      "cards": [
+        {
+          "id": "load-balancing-01",
+          "question": "What does a load balancer do?",
+          "answer": "Spreads requests over healthy instances to improve availability and capacity."
+        },
+        {
+          "id": "load-balancing-02",
+          "question": "L4 vs L7 load balancing?",
+          "answer": "L4 routes by IP and port (fast, content-unaware). L7 routes by HTTP path, header or cookie (flexible, more overhead)."
+        },
+        {
+          "id": "load-balancing-03",
+          "question": "Common balancing algorithms?",
+          "answer": "Round robin, weighted round robin, least connections, least response time, IP hash, consistent hashing."
+        },
+        {
+          "id": "load-balancing-04",
+          "question": "What are health checks?",
+          "answer": "Periodic probes of instances. Unhealthy ones are removed from rotation until they recover."
+        },
+        {
+          "id": "load-balancing-05",
+          "question": "How do you avoid the load balancer being a SPOF?",
+          "answer": "Run redundant balancers (active-passive or active-active) with a floating IP or DNS failover."
+        },
+        {
+          "id": "load-balancing-06",
+          "question": "Forward proxy vs reverse proxy?",
+          "answer": "Forward proxy acts for clients (hides the client). Reverse proxy acts for servers (TLS termination, caching, routing)."
+        },
+        {
+          "id": "load-balancing-07",
+          "question": "What is consistent hashing?",
+          "answer": "Keys and nodes sit on a hash ring. Adding or removing a node remaps only about 1/N of the keys."
+        },
+        {
+          "id": "load-balancing-08",
+          "question": "Why virtual nodes?",
+          "answer": "Each server takes many positions on the ring, which spreads load more evenly and supports weighting."
+        }
+      ]
+    },
+    {
+      "id": "caching",
+      "name": "Caching",
+      "icon": "⚡",
+      "cards": [
+        {
+          "id": "caching-01",
+          "question": "Where can you cache?",
+          "answer": "Browser, CDN, reverse proxy, application memory, distributed cache (Redis), database buffer."
+        },
+        {
+          "id": "caching-02",
+          "question": "What is cache-aside?",
+          "answer": "App reads the cache first; on a miss it reads the database and fills the cache. The most common pattern."
+        },
+        {
+          "id": "caching-03",
+          "question": "Write-through vs write-back?",
+          "answer": "Write-through writes cache and database together (safe, slower). Write-back writes cache first and the database later (fast, can lose data)."
+        },
+        {
+          "id": "caching-04",
+          "question": "What is write-around?",
+          "answer": "Writes go straight to the database; the cache fills only on a later read. Avoids caching rarely read data."
+        },
+        {
+          "id": "caching-05",
+          "question": "Common eviction policies?",
+          "answer": "LRU (least recently used), LFU (least frequently used), FIFO, TTL-based expiry."
+        },
+        {
+          "id": "caching-06",
+          "question": "What is a cache stampede?",
+          "answer": "Many requests miss the same expired key and hit the database together. Use locks, request coalescing, early refresh or TTL jitter."
+        },
+        {
+          "id": "caching-07",
+          "question": "What is cache penetration?",
+          "answer": "Repeated lookups for keys that do not exist. Cache the empty result or use a Bloom filter."
+        },
+        {
+          "id": "caching-08",
+          "question": "What is a cache avalanche?",
+          "answer": "Many keys expire at once, or the cache goes down. Add TTL jitter, replicas and fallback limits."
+        },
+        {
+          "id": "caching-09",
+          "question": "Why is cache invalidation hard?",
+          "answer": "Copies can become stale. Use TTLs, explicit delete on write, or events from the database."
+        },
+        {
+          "id": "caching-10",
+          "question": "Redis vs Memcached?",
+          "answer": "Redis: rich data types, persistence, replication. Memcached: simple multithreaded key-value cache."
+        }
+      ]
+    },
+    {
+      "id": "databases",
+      "name": "Databases",
+      "icon": "🗄️",
+      "cards": [
+        {
+          "id": "databases-01",
+          "question": "SQL vs NoSQL?",
+          "answer": "SQL: fixed schema, joins, ACID transactions. NoSQL: flexible models and easy horizontal scale, usually with narrower queries."
+        },
+        {
+          "id": "databases-02",
+          "question": "Types of NoSQL stores?",
+          "answer": "Key-value (Redis), document (MongoDB), wide-column (Cassandra), graph (Neo4j)."
+        },
+        {
+          "id": "databases-03",
+          "question": "What is ACID?",
+          "answer": "Atomicity, Consistency, Isolation, Durability: guarantees for database transactions."
+        },
+        {
+          "id": "databases-04",
+          "question": "What is BASE?",
+          "answer": "Basically Available, Soft state, Eventual consistency: a model favouring availability."
+        },
+        {
+          "id": "databases-05",
+          "question": "What is an index and its cost?",
+          "answer": "A structure (often a B-tree) that speeds up reads, at the cost of extra storage and slower writes."
+        },
+        {
+          "id": "databases-06",
+          "question": "B-tree vs LSM tree?",
+          "answer": "B-tree: in-place updates, good reads. LSM tree: buffers writes and merges sorted files, good write throughput."
+        },
+        {
+          "id": "databases-07",
+          "question": "Normalisation vs denormalisation?",
+          "answer": "Normalisation removes duplication. Denormalisation duplicates data to make reads faster."
+        },
+        {
+          "id": "databases-08",
+          "question": "Isolation levels?",
+          "answer": "Read uncommitted, read committed, repeatable read, serializable. Stronger levels prevent more anomalies but reduce concurrency."
+        },
+        {
+          "id": "databases-09",
+          "question": "Optimistic vs pessimistic locking?",
+          "answer": "Optimistic checks a version at commit (low contention). Pessimistic locks the row first (high contention)."
+        },
+        {
+          "id": "databases-10",
+          "question": "What is the N+1 query problem?",
+          "answer": "One query fetches a list, then one more runs per item. Fix with joins, eager loading or batching."
+        },
+        {
+          "id": "databases-11",
+          "question": "What is connection pooling?",
+          "answer": "Reusing open database connections to avoid setup cost and to cap load on the database."
+        }
+      ]
+    },
+    {
+      "id": "replication-sharding",
+      "name": "Replication and Sharding",
+      "icon": "🪓",
+      "cards": [
+        {
+          "id": "replication-sharding-01",
+          "question": "What is replication?",
+          "answer": "Keeping copies of data on several nodes for availability and read scaling."
+        },
+        {
+          "id": "replication-sharding-02",
+          "question": "Single-leader vs multi-leader vs leaderless?",
+          "answer": "Single-leader: one node takes writes. Multi-leader: several do, conflicts possible. Leaderless: clients write to many replicas using quorums."
+        },
+        {
+          "id": "replication-sharding-03",
+          "question": "Synchronous vs asynchronous replication?",
+          "answer": "Sync waits for replicas (no loss on failover, slower). Async does not (faster, may lose recent writes)."
+        },
+        {
+          "id": "replication-sharding-04",
+          "question": "What is replication lag?",
+          "answer": "Delay before a replica reflects the leader. Can break read-your-own-writes."
+        },
+        {
+          "id": "replication-sharding-05",
+          "question": "What is sharding?",
+          "answer": "Splitting data horizontally across databases so each holds a subset."
+        },
+        {
+          "id": "replication-sharding-06",
+          "question": "Sharding strategies?",
+          "answer": "Range (good scans, hot spots), hash (even spread, poor range queries), directory (flexible, lookup service needed), geographic."
+        },
+        {
+          "id": "replication-sharding-07",
+          "question": "What makes a good shard key?",
+          "answer": "High cardinality, even distribution, and present in most queries."
+        },
+        {
+          "id": "replication-sharding-08",
+          "question": "Problems introduced by sharding?",
+          "answer": "Cross-shard joins and transactions, rebalancing, hot shards and operational complexity."
+        },
+        {
+          "id": "replication-sharding-09",
+          "question": "Partitioning vs sharding?",
+          "answer": "Partitioning splits a table, possibly within one server. Sharding spreads partitions across servers."
+        }
+      ]
+    },
+    {
+      "id": "consistency-cap",
+      "name": "Consistency and CAP",
+      "icon": "🤝",
+      "cards": [
+        {
+          "id": "consistency-cap-01",
+          "question": "What is the CAP theorem?",
+          "answer": "During a network partition, a distributed system must choose between consistency and availability."
+        },
+        {
+          "id": "consistency-cap-02",
+          "question": "CP vs AP examples?",
+          "answer": "CP: ZooKeeper, etcd refuse requests without a majority. AP: Cassandra and DynamoDB (default settings) keep serving and reconcile later."
+        },
+        {
+          "id": "consistency-cap-03",
+          "question": "What is PACELC?",
+          "answer": "If Partition, choose A or C; Else, choose Latency or Consistency."
+        },
+        {
+          "id": "consistency-cap-04",
+          "question": "Strong vs eventual consistency?",
+          "answer": "Strong: reads see the latest committed write. Eventual: replicas converge if writes stop."
+        },
+        {
+          "id": "consistency-cap-05",
+          "question": "What is read-your-writes consistency?",
+          "answer": "A user always sees their own updates, for example by reading from the leader just after writing."
+        },
+        {
+          "id": "consistency-cap-06",
+          "question": "What is a quorum?",
+          "answer": "With N replicas, W write and R read acknowledgements, R + W > N makes read and write sets overlap."
+        },
+        {
+          "id": "consistency-cap-07",
+          "question": "What is causal consistency?",
+          "answer": "Operations that depend on each other are seen in the same order by everyone."
+        },
+        {
+          "id": "consistency-cap-08",
+          "question": "How are write conflicts resolved?",
+          "answer": "Last-write-wins, version vectors, application merge logic or CRDTs."
+        }
+      ]
+    },
+    {
+      "id": "distributed-systems",
+      "name": "Distributed Systems",
+      "icon": "🌐",
+      "cards": [
+        {
+          "id": "distributed-systems-01",
+          "question": "What is consensus?",
+          "answer": "Nodes agreeing on a value despite failures. Algorithms: Raft, Paxos."
+        },
+        {
+          "id": "distributed-systems-02",
+          "question": "How does Raft work in brief?",
+          "answer": "A leader is elected by majority, appends entries to a replicated log, and commits once a majority stores them."
+        },
+        {
+          "id": "distributed-systems-03",
+          "question": "What is split brain?",
+          "answer": "Two nodes both believe they are leader. Prevent with majority quorums and fencing tokens."
+        },
+        {
+          "id": "distributed-systems-04",
+          "question": "Two-phase commit?",
+          "answer": "A coordinator asks all to prepare, then commit. Atomic, but blocks if the coordinator fails."
+        },
+        {
+          "id": "distributed-systems-05",
+          "question": "What is the Saga pattern?",
+          "answer": "A chain of local transactions with compensating actions to undo earlier steps on failure."
+        },
+        {
+          "id": "distributed-systems-06",
+          "question": "What is idempotency?",
+          "answer": "Repeating an operation has the same effect as doing it once. Essential for safe retries; use idempotency keys."
+        },
+        {
+          "id": "distributed-systems-07",
+          "question": "Why are clocks a problem?",
+          "answer": "Machine clocks drift. Use logical clocks (Lamport, vector) when ordering matters."
+        },
+        {
+          "id": "distributed-systems-08",
+          "question": "How does a distributed lock work safely?",
+          "answer": "Use a lease with expiry plus a fencing token that the protected resource checks."
+        },
+        {
+          "id": "distributed-systems-09",
+          "question": "What is a gossip protocol?",
+          "answer": "Nodes periodically share state with random peers so information spreads without a central coordinator."
+        },
+        {
+          "id": "distributed-systems-10",
+          "question": "What is a Bloom filter?",
+          "answer": "A compact set test: may give false positives, never false negatives."
+        }
+      ]
+    },
+    {
+      "id": "messaging-streaming",
+      "name": "Messaging and Streaming",
+      "icon": "📨",
+      "cards": [
+        {
+          "id": "messaging-streaming-01",
+          "question": "Why use a message queue?",
+          "answer": "Decouples services, absorbs traffic spikes and enables asynchronous processing."
+        },
+        {
+          "id": "messaging-streaming-02",
+          "question": "Queue vs pub/sub?",
+          "answer": "Queue: each message goes to one consumer. Pub/sub: every subscriber group gets a copy."
+        },
+        {
+          "id": "messaging-streaming-03",
+          "question": "Kafka vs RabbitMQ?",
+          "answer": "Kafka: durable partitioned log with replay and high throughput. RabbitMQ: broker with flexible routing and per-message acknowledgement."
+        },
+        {
+          "id": "messaging-streaming-04",
+          "question": "At-most, at-least and exactly-once?",
+          "answer": "May lose; may duplicate; processed once in effect. Usually achieved with at-least-once plus idempotent consumers."
+        },
+        {
+          "id": "messaging-streaming-05",
+          "question": "How is ordering kept in Kafka?",
+          "answer": "Only within a partition. Use the same key for messages that must stay ordered."
+        },
+        {
+          "id": "messaging-streaming-06",
+          "question": "What is a consumer group?",
+          "answer": "Consumers sharing the partitions of a topic so work is processed in parallel."
+        },
+        {
+          "id": "messaging-streaming-07",
+          "question": "What is a dead-letter queue?",
+          "answer": "Holds messages that repeatedly fail, for inspection and reprocessing."
+        },
+        {
+          "id": "messaging-streaming-08",
+          "question": "What is the outbox pattern?",
+          "answer": "Write the event to an outbox table in the same transaction as the data, then publish it. Avoids dual-write inconsistency."
+        },
+        {
+          "id": "messaging-streaming-09",
+          "question": "What is event sourcing?",
+          "answer": "Store state changes as an immutable event log and derive current state from it."
+        },
+        {
+          "id": "messaging-streaming-10",
+          "question": "Batch vs stream processing?",
+          "answer": "Batch handles bounded data periodically. Stream handles unbounded data continuously with low latency."
+        }
+      ]
+    },
+    {
+      "id": "api-design",
+      "name": "API Design",
+      "icon": "🔌",
+      "cards": [
+        {
+          "id": "api-design-01",
+          "question": "REST vs gRPC?",
+          "answer": "REST: resources over HTTP, usually JSON, broadly compatible. gRPC: Protobuf over HTTP/2, fast, strongly typed, streaming."
+        },
+        {
+          "id": "api-design-02",
+          "question": "When use GraphQL?",
+          "answer": "When clients need to choose fields and combine data. Watch query cost and caching complexity."
+        },
+        {
+          "id": "api-design-03",
+          "question": "Which HTTP methods are idempotent?",
+          "answer": "GET, HEAD, OPTIONS, PUT, DELETE. POST and PATCH are not guaranteed to be."
+        },
+        {
+          "id": "api-design-04",
+          "question": "Offset vs cursor pagination?",
+          "answer": "Offset is simple but slow and unstable on large data. Cursor continues from the last item seen."
+        },
+        {
+          "id": "api-design-05",
+          "question": "How do you version an API?",
+          "answer": "URL path, header or query parameter. Prefer additive, backward-compatible changes."
+        },
+        {
+          "id": "api-design-06",
+          "question": "Polling, long polling, SSE, WebSocket?",
+          "answer": "Repeated requests; request held until data; one-way server push; two-way persistent connection."
+        },
+        {
+          "id": "api-design-07",
+          "question": "What is an API gateway?",
+          "answer": "A single entry point handling routing, authentication, rate limiting and aggregation."
+        },
+        {
+          "id": "api-design-08",
+          "question": "What is a webhook?",
+          "answer": "The server calls your URL when an event happens. Verify signatures and handle retries."
+        },
+        {
+          "id": "api-design-09",
+          "question": "Key status codes?",
+          "answer": "200 OK, 201 Created, 400 Bad Request, 401 Unauthenticated, 403 Forbidden, 404 Not Found, 409 Conflict, 429 Too Many Requests, 500 Error, 503 Unavailable."
+        }
+      ]
+    },
+    {
+      "id": "microservices",
+      "name": "Microservices Architecture",
+      "icon": "🧩",
+      "cards": [
+        {
+          "id": "microservices-01",
+          "question": "Monolith vs microservices?",
+          "answer": "Monolith: one deployable, simple to run. Microservices: independent deploy and scale, with network and operational complexity."
+        },
+        {
+          "id": "microservices-02",
+          "question": "How should services be split?",
+          "answer": "By business capability or bounded context, each owning its data."
+        },
+        {
+          "id": "microservices-03",
+          "question": "Why database per service?",
+          "answer": "Keeps services loosely coupled so schemas can change independently."
+        },
+        {
+          "id": "microservices-04",
+          "question": "What is service discovery?",
+          "answer": "Finding healthy instances at runtime through a registry or platform DNS."
+        },
+        {
+          "id": "microservices-05",
+          "question": "What is a service mesh?",
+          "answer": "Sidecar or node proxies that handle mTLS, retries, routing and telemetry between services."
+        },
+        {
+          "id": "microservices-06",
+          "question": "Orchestration vs choreography?",
+          "answer": "Orchestration: a central coordinator directs steps. Choreography: services react to events."
+        },
+        {
+          "id": "microservices-07",
+          "question": "What is CQRS?",
+          "answer": "Separate models for commands (writes) and queries (reads)."
+        },
+        {
+          "id": "microservices-08",
+          "question": "What is the strangler fig pattern?",
+          "answer": "Replace a monolith gradually by routing features one at a time to new services."
+        },
+        {
+          "id": "microservices-09",
+          "question": "What is a Backend for Frontend?",
+          "answer": "A separate API layer tailored to each client type, such as web or mobile."
+        },
+        {
+          "id": "microservices-10",
+          "question": "When should you NOT use microservices?",
+          "answer": "Small teams, unclear domain boundaries or weak automation. A modular monolith is usually the better start."
+        },
+        {
+          "id": "microservices-11",
+          "question": "What is a modular monolith?",
+          "answer": "One deployable with strict internal module boundaries, which can later be split into services."
+        },
+        {
+          "id": "microservices-12",
+          "question": "What is a distributed monolith?",
+          "answer": "Services that must be changed or deployed together: the costs of distribution without its benefits."
+        },
+        {
+          "id": "microservices-13",
+          "question": "What is a bounded context?",
+          "answer": "A boundary inside which a domain model and its terms have one consistent meaning. A good candidate for a service."
+        },
+        {
+          "id": "microservices-14",
+          "question": "What does Conway's law mean for services?",
+          "answer": "System structure tends to mirror team communication, so align each service with one owning team."
+        },
+        {
+          "id": "microservices-15",
+          "question": "Synchronous vs asynchronous communication?",
+          "answer": "Sync (HTTP, gRPC) is simple but couples availability. Async (messages, events) decouples services but adds eventual consistency."
+        },
+        {
+          "id": "microservices-16",
+          "question": "Why are long chains of synchronous calls risky?",
+          "answer": "Latency adds up, availability multiplies downward and one slow service can stall the whole chain."
+        },
+        {
+          "id": "microservices-17",
+          "question": "Domain event vs integration event?",
+          "answer": "A domain event is internal to one bounded context. An integration event is a stable contract published to other services."
+        },
+        {
+          "id": "microservices-18",
+          "question": "Orchestrated saga example?",
+          "answer": "An order coordinator reserves stock, then charges payment. If payment fails, it tells inventory to release the stock."
+        },
+        {
+          "id": "microservices-19",
+          "question": "What is the inbox pattern?",
+          "answer": "The consumer records processed message IDs so that a redelivered message is not applied twice."
+        },
+        {
+          "id": "microservices-20",
+          "question": "How do you join data across services?",
+          "answer": "API composition at query time, or a read model kept up to date from events."
+        },
+        {
+          "id": "microservices-21",
+          "question": "What is consumer-driven contract testing?",
+          "answer": "Consumers state what they expect from an API, and the provider verifies it in its pipeline before release."
+        },
+        {
+          "id": "microservices-22",
+          "question": "How do you change an API without breaking consumers?",
+          "answer": "Add optional fields, keep old ones until no one uses them, and version only for breaking changes."
+        },
+        {
+          "id": "microservices-23",
+          "question": "What is an anti-corruption layer?",
+          "answer": "A translation layer that stops a legacy or external model from leaking into your service."
+        },
+        {
+          "id": "microservices-24",
+          "question": "What is the sidecar pattern?",
+          "answer": "A helper process deployed beside a service to handle logging, proxying or security."
+        },
+        {
+          "id": "microservices-25",
+          "question": "How do services authenticate each other?",
+          "answer": "Mutual TLS or workload identity, plus tokens that carry the user's context where needed."
+        },
+        {
+          "id": "microservices-26",
+          "question": "How do you manage configuration?",
+          "answer": "Keep it outside the build, per environment, with secrets in a vault."
+        },
+        {
+          "id": "microservices-27",
+          "question": "What is a correlation ID?",
+          "answer": "An ID passed with every call and message so that one request's logs can be tied together across services."
+        },
+        {
+          "id": "microservices-28",
+          "question": "What should each service own for independent delivery?",
+          "answer": "Its code, data, build pipeline, deployment, dashboards and on-call responsibility."
+        }
+      ]
+    },
+    {
+      "id": "reliability-resilience",
+      "name": "Reliability and Resilience",
+      "icon": "🛡️",
+      "cards": [
+        {
+          "id": "reliability-resilience-01",
+          "question": "What is a circuit breaker?",
+          "answer": "Stops calling a failing dependency: closed, open, then half-open to test recovery."
+        },
+        {
+          "id": "reliability-resilience-02",
+          "question": "How should retries be done?",
+          "answer": "Limited attempts, exponential backoff with jitter, and only for idempotent or deduplicated operations."
+        },
+        {
+          "id": "reliability-resilience-03",
+          "question": "Why set timeouts?",
+          "answer": "Without them, slow dependencies hold threads and connections and cause cascading failure."
+        },
+        {
+          "id": "reliability-resilience-04",
+          "question": "What is the bulkhead pattern?",
+          "answer": "Isolate resource pools so one failing part cannot exhaust everything."
+        },
+        {
+          "id": "reliability-resilience-05",
+          "question": "Rate limiting algorithms?",
+          "answer": "Token bucket, leaky bucket, fixed window, sliding window log, sliding window counter."
+        },
+        {
+          "id": "reliability-resilience-06",
+          "question": "What is graceful degradation?",
+          "answer": "Keep core features working and drop non-essential ones under failure or load."
+        },
+        {
+          "id": "reliability-resilience-07",
+          "question": "Active-active vs active-passive?",
+          "answer": "Active-active: all sites serve traffic. Active-passive: a standby takes over on failure."
+        },
+        {
+          "id": "reliability-resilience-08",
+          "question": "RTO vs RPO?",
+          "answer": "RTO: how long recovery may take. RPO: how much data, measured in time, may be lost."
+        },
+        {
+          "id": "reliability-resilience-09",
+          "question": "SLI, SLO and SLA?",
+          "answer": "Indicator: the measurement. Objective: the internal target. Agreement: the contract with consequences."
+        },
+        {
+          "id": "reliability-resilience-10",
+          "question": "What is an error budget?",
+          "answer": "The allowed unreliability, 100% minus the SLO. It balances release speed against stability."
+        },
+        {
+          "id": "reliability-resilience-11",
+          "question": "Downtime at 99.9% and 99.99%?",
+          "answer": "99.9% is about 8.8 hours a year. 99.99% is about 53 minutes a year."
+        }
+      ]
+    },
+    {
+      "id": "observability-deployment",
+      "name": "Observability and Deployment",
+      "icon": "🔭",
+      "cards": [
+        {
+          "id": "observability-deployment-01",
+          "question": "Three pillars of observability?",
+          "answer": "Logs, metrics and traces."
+        },
+        {
+          "id": "observability-deployment-02",
+          "question": "What is distributed tracing?",
+          "answer": "Following one request across services using a shared trace ID and timed spans."
+        },
+        {
+          "id": "observability-deployment-03",
+          "question": "What are the four golden signals?",
+          "answer": "Latency, traffic, errors and saturation."
+        },
+        {
+          "id": "observability-deployment-04",
+          "question": "Liveness vs readiness probe?",
+          "answer": "Liveness: restart if failing. Readiness: stop sending traffic until it passes."
+        },
+        {
+          "id": "observability-deployment-05",
+          "question": "Blue-green deployment?",
+          "answer": "Two identical environments; switch traffic to the new one and switch back to roll back."
+        },
+        {
+          "id": "observability-deployment-06",
+          "question": "Canary release?",
+          "answer": "Release to a small share of users, watch metrics, then expand."
+        },
+        {
+          "id": "observability-deployment-07",
+          "question": "What are feature flags?",
+          "answer": "Runtime switches that separate deploying code from releasing a feature."
+        },
+        {
+          "id": "observability-deployment-08",
+          "question": "Containers vs virtual machines?",
+          "answer": "Containers share the host kernel (light, fast). VMs run a full guest OS (stronger isolation)."
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "icon": "🔒",
+      "cards": [
+        {
+          "id": "security-01",
+          "question": "Authentication vs authorisation?",
+          "answer": "Authentication proves who you are. Authorisation decides what you may do."
+        },
+        {
+          "id": "security-02",
+          "question": "OAuth 2.0 vs OpenID Connect?",
+          "answer": "OAuth grants delegated access. OIDC adds an identity layer for login."
+        },
+        {
+          "id": "security-03",
+          "question": "What is a JWT?",
+          "answer": "A signed token carrying claims. Verifiable without a lookup, but hard to revoke, so keep it short-lived."
+        },
+        {
+          "id": "security-04",
+          "question": "Encryption in transit vs at rest?",
+          "answer": "In transit: TLS protects data on the network. At rest: stored data is encrypted on disk."
+        },
+        {
+          "id": "security-05",
+          "question": "How should passwords be stored?",
+          "answer": "Salted hashes with a slow algorithm such as Argon2id or bcrypt."
+        },
+        {
+          "id": "security-06",
+          "question": "How do you prevent SQL injection?",
+          "answer": "Parameterised queries and least-privilege database accounts."
+        },
+        {
+          "id": "security-07",
+          "question": "XSS vs CSRF?",
+          "answer": "XSS runs attacker script in your page. CSRF makes a logged-in browser send an unwanted request."
+        },
+        {
+          "id": "security-08",
+          "question": "What is zero trust?",
+          "answer": "Verify every request regardless of network location, with least privilege."
+        },
+        {
+          "id": "security-09",
+          "question": "How should secrets be managed?",
+          "answer": "In a secrets manager or vault, rotated, and never committed to source control."
+        }
+      ]
+    },
+    {
+      "id": "networking-delivery",
+      "name": "Networking and Delivery",
+      "icon": "📡",
+      "cards": [
+        {
+          "id": "networking-delivery-01",
+          "question": "What happens when you enter a URL?",
+          "answer": "DNS lookup, TCP or QUIC connection, TLS handshake, HTTP request, server processing, response, rendering."
+        },
+        {
+          "id": "networking-delivery-02",
+          "question": "TCP vs UDP?",
+          "answer": "TCP: ordered, reliable, connection-based. UDP: connectionless, low overhead, no delivery guarantee."
+        },
+        {
+          "id": "networking-delivery-03",
+          "question": "HTTP/1.1 vs HTTP/2 vs HTTP/3?",
+          "answer": "1.1: one request at a time per connection in practice. 2: multiplexing over TCP. 3: multiplexing over QUIC (UDP)."
+        },
+        {
+          "id": "networking-delivery-04",
+          "question": "What is DNS?",
+          "answer": "Maps domain names to IP addresses, with caching controlled by TTL."
+        },
+        {
+          "id": "networking-delivery-05",
+          "question": "What is a CDN?",
+          "answer": "Edge servers that cache content near users to cut latency and origin load."
+        },
+        {
+          "id": "networking-delivery-06",
+          "question": "Push vs pull CDN?",
+          "answer": "Push: you upload content in advance. Pull: the edge fetches from the origin on first request."
+        },
+        {
+          "id": "networking-delivery-07",
+          "question": "Block, file and object storage?",
+          "answer": "Block: raw volumes for databases. File: shared hierarchy. Object: flat keys and metadata, massive scale."
+        },
+        {
+          "id": "networking-delivery-08",
+          "question": "Why use pre-signed URLs?",
+          "answer": "Clients upload or download large files directly to object storage without passing through your servers."
+        }
+      ]
+    },
+    {
+      "id": "estimation",
+      "name": "Estimation",
+      "icon": "🧮",
+      "cards": [
+        {
+          "id": "estimation-01",
+          "question": "Seconds in a day, for estimates?",
+          "answer": "86,400; round to 100,000 for quick maths."
+        },
+        {
+          "id": "estimation-02",
+          "question": "How do you estimate QPS?",
+          "answer": "Daily active users × requests per user ÷ 86,400. Peak is often taken as 2 to 3 times average."
+        },
+        {
+          "id": "estimation-03",
+          "question": "1 million requests per day is how many per second?",
+          "answer": "About 12."
+        },
+        {
+          "id": "estimation-04",
+          "question": "How do you estimate storage?",
+          "answer": "Items per day × size per item × retention days × replication factor."
+        },
+        {
+          "id": "estimation-05",
+          "question": "Powers of two to remember?",
+          "answer": "2^10 ≈ thousand (KB), 2^20 ≈ million (MB), 2^30 ≈ billion (GB), 2^40 ≈ trillion (TB)."
+        },
+        {
+          "id": "estimation-06",
+          "question": "Rough latency order?",
+          "answer": "Memory (~100 ns) is far faster than SSD random read (~100 µs), which is faster than a cross-continent round trip (~100+ ms)."
+        },
+        {
+          "id": "estimation-07",
+          "question": "How do you estimate bandwidth?",
+          "answer": "Requests per second × average payload size."
+        },
+        {
+          "id": "estimation-08",
+          "question": "What is the 80/20 rule for caching?",
+          "answer": "A common assumption that about 20% of data serves 80% of reads."
+        }
+      ]
+    },
+    {
+      "id": "design-case-studies",
+      "name": "Design Case Studies",
+      "icon": "🏗️",
+      "cards": [
+        {
+          "id": "design-case-studies-01",
+          "question": "Design a URL shortener: key ideas?",
+          "answer": "Unique ID encoded in Base62, key-value store, heavy caching, 301 vs 302 redirect choice, async analytics."
+        },
+        {
+          "id": "design-case-studies-02",
+          "question": "Design a rate limiter: key ideas?",
+          "answer": "Token bucket per user or API key, counters in Redis with atomic operations, return 429 with Retry-After."
+        },
+        {
+          "id": "design-case-studies-03",
+          "question": "Design a chat app: key ideas?",
+          "answer": "WebSockets, connection registry, message queue, per-conversation ordering, store-and-forward, presence heartbeats."
+        },
+        {
+          "id": "design-case-studies-04",
+          "question": "Design a news feed: key ideas?",
+          "answer": "Fan-out on write for normal users, fan-out on read for celebrities, cached timelines, ranking service."
+        },
+        {
+          "id": "design-case-studies-05",
+          "question": "Design video streaming: key ideas?",
+          "answer": "Chunked upload to object storage, async transcoding, adaptive bitrate (HLS/DASH), CDN delivery."
+        },
+        {
+          "id": "design-case-studies-06",
+          "question": "Design ride hailing: key ideas?",
+          "answer": "Frequent location updates, geospatial index (geohash, quadtree, H3), matching service, trip state machine."
+        },
+        {
+          "id": "design-case-studies-07",
+          "question": "Design a notification system: key ideas?",
+          "answer": "Queue per channel, provider workers, preferences, templates, retries, deduplication and rate limits."
+        },
+        {
+          "id": "design-case-studies-08",
+          "question": "Design file sync: key ideas?",
+          "answer": "Split files into chunks, hash to deduplicate, metadata database, object storage, change notifications, conflict versions."
+        },
+        {
+          "id": "design-case-studies-09",
+          "question": "Design a web crawler: key ideas?",
+          "answer": "URL frontier, politeness per domain, robots.txt, duplicate detection, distributed fetchers."
+        },
+        {
+          "id": "design-case-studies-10",
+          "question": "Design a job scheduler: key ideas?",
+          "answer": "Durable job store, due-time index, leader or lease-based pickup, queue to workers, idempotency, retries and dead-letter queue."
+        },
+        {
+          "id": "design-case-studies-11",
+          "question": "Design typeahead search: key ideas?",
+          "answer": "Trie or prefix index with precomputed top results, caching, offline ranking updates, client debounce."
+        },
+        {
+          "id": "design-case-studies-12",
+          "question": "Design a payment system: key ideas?",
+          "answer": "Idempotency keys, double-entry ledger, state machine, reconciliation, strong consistency and audit logs."
+        }
+      ]
+    },
+    {
+      "id": "llms",
+      "name": "LLMs",
+      "icon": "🤖",
+      "cards": [
+        {
+          "id": "llms-01",
+          "question": "What is a large language model?",
+          "answer": "A neural network, usually a transformer, trained on large text corpora to predict the next token."
+        },
+        {
+          "id": "llms-02",
+          "question": "What is a token?",
+          "answer": "A chunk of text, often part of a word, that the model reads and generates. Cost and limits are counted in tokens."
+        },
+        {
+          "id": "llms-03",
+          "question": "What is a context window?",
+          "answer": "The maximum number of tokens the model can handle at once, covering the input and the generated output."
+        },
+        {
+          "id": "llms-04",
+          "question": "What is self-attention?",
+          "answer": "Each token weighs other tokens to build a representation that depends on context. In text generators it sees only earlier tokens."
+        },
+        {
+          "id": "llms-05",
+          "question": "What are embeddings?",
+          "answer": "Numeric vectors representing meaning, so that similar items sit close together."
+        },
+        {
+          "id": "llms-06",
+          "question": "Pre-training vs fine-tuning?",
+          "answer": "Pre-training learns general language from huge data. Fine-tuning adapts the model to a task or style with smaller data."
+        },
+        {
+          "id": "llms-07",
+          "question": "What is LoRA?",
+          "answer": "Fine-tuning that trains small low-rank matrices while the original weights stay frozen. Cheaper to train and store."
+        },
+        {
+          "id": "llms-08",
+          "question": "What do temperature and top-p control?",
+          "answer": "Randomness of sampling. Temperature reshapes the probabilities; top-p keeps only the most likely tokens up to a total probability p."
+        },
+        {
+          "id": "llms-09",
+          "question": "What is a hallucination?",
+          "answer": "Fluent output that is false or unsupported. Reduce with grounding, citations, verification and allowing the model to say it does not know."
+        },
+        {
+          "id": "llms-10",
+          "question": "What is prompt engineering?",
+          "answer": "Writing clear instructions, context, examples and output format to get better results."
+        },
+        {
+          "id": "llms-11",
+          "question": "Zero-shot vs few-shot prompting?",
+          "answer": "Zero-shot gives only the instruction. Few-shot also includes example inputs and outputs."
+        },
+        {
+          "id": "llms-12",
+          "question": "What is tool (function) calling?",
+          "answer": "The model returns a structured request; the application runs the tool and sends the result back."
+        },
+        {
+          "id": "llms-13",
+          "question": "What is an AI agent?",
+          "answer": "A model that plans and calls tools in a loop until a goal or a stop condition is reached."
+        },
+        {
+          "id": "llms-14",
+          "question": "What is prompt injection?",
+          "answer": "Untrusted text that the model treats as instructions. Limit tool permissions, separate data from instructions and require approval for risky actions."
+        },
+        {
+          "id": "llms-15",
+          "question": "What is quantisation?",
+          "answer": "Storing weights in lower precision, such as 8 or 4 bits, to save memory and speed up inference, with some quality loss."
+        },
+        {
+          "id": "llms-16",
+          "question": "Time to first token vs tokens per second?",
+          "answer": "TTFT is the wait before output starts. Tokens per second is the generation speed after that."
+        },
+        {
+          "id": "llms-17",
+          "question": "What is KV caching?",
+          "answer": "Reusing attention keys and values of earlier tokens so they are not recomputed at each step."
+        },
+        {
+          "id": "llms-18",
+          "question": "What is continuous batching?",
+          "answer": "The inference server adds and removes requests from a running batch at each step, raising GPU utilisation."
+        },
+        {
+          "id": "llms-19",
+          "question": "How do you cut LLM cost and latency?",
+          "answer": "Smaller or routed models, shorter prompts, prompt caching, response caching, batching and streaming for perceived speed."
+        },
+        {
+          "id": "llms-20",
+          "question": "How do you evaluate an LLM application?",
+          "answer": "A test set from real cases, automated checks, model-as-judge scoring, human review and production monitoring."
+        }
+      ]
+    },
+    {
+      "id": "rag",
+      "name": "RAG",
+      "icon": "📚",
+      "cards": [
+        {
+          "id": "rag-01",
+          "question": "What is RAG?",
+          "answer": "Retrieval-Augmented Generation: fetch relevant content and put it in the prompt so the model answers from it."
+        },
+        {
+          "id": "rag-02",
+          "question": "RAG vs fine-tuning?",
+          "answer": "RAG supplies changing or private knowledge at query time. Fine-tuning shapes behaviour, format or style."
+        },
+        {
+          "id": "rag-03",
+          "question": "Stages of a RAG pipeline?",
+          "answer": "Ingest: parse, chunk, embed, index. Query: embed the question, retrieve, rerank, build the prompt, generate with citations."
+        },
+        {
+          "id": "rag-04",
+          "question": "What is chunking?",
+          "answer": "Splitting documents into retrievable pieces. Too small loses context; too large adds noise and cost."
+        },
+        {
+          "id": "rag-05",
+          "question": "Common chunking strategies?",
+          "answer": "Fixed size with overlap, by headings or paragraphs, semantic boundaries, and parent-child (match small, return larger)."
+        },
+        {
+          "id": "rag-06",
+          "question": "What is a vector database?",
+          "answer": "A store that indexes embeddings for similarity search, usually with metadata filtering."
+        },
+        {
+          "id": "rag-07",
+          "question": "What is approximate nearest neighbour search?",
+          "answer": "Finding close vectors quickly by trading a little accuracy for speed, with indexes such as HNSW or IVF."
+        },
+        {
+          "id": "rag-08",
+          "question": "Cosine similarity vs dot product?",
+          "answer": "Cosine compares direction only. Dot product also reflects magnitude. They rank the same when vectors are normalised."
+        },
+        {
+          "id": "rag-09",
+          "question": "What is hybrid search?",
+          "answer": "Combining keyword search (BM25) with vector search, so both exact terms and meaning are matched."
+        },
+        {
+          "id": "rag-10",
+          "question": "What is reranking?",
+          "answer": "A second, more accurate model (often a cross-encoder) reorders the retrieved candidates."
+        },
+        {
+          "id": "rag-11",
+          "question": "What is query rewriting?",
+          "answer": "Clarifying, expanding or splitting a question before retrieval, for example resolving \"it\" from chat history."
+        },
+        {
+          "id": "rag-12",
+          "question": "How do you keep a RAG index fresh?",
+          "answer": "Incremental ingestion driven by change events, document versions, and removal of deleted content."
+        },
+        {
+          "id": "rag-13",
+          "question": "How do you secure RAG over private data?",
+          "answer": "Filter by the user's permissions at retrieval time, so unauthorised text never reaches the prompt."
+        },
+        {
+          "id": "rag-14",
+          "question": "How do you evaluate RAG?",
+          "answer": "Retrieval: recall@k, precision, MRR. Answer: faithfulness to the sources and relevance to the question."
+        },
+        {
+          "id": "rag-15",
+          "question": "Why does RAG give wrong answers?",
+          "answer": "Missing or outdated documents, poor parsing or chunking, weak retrieval, or the model ignoring the context."
+        },
+        {
+          "id": "rag-16",
+          "question": "What is agentic RAG?",
+          "answer": "The model decides what and where to search, checks the results and searches again if needed."
+        },
+        {
+          "id": "rag-17",
+          "question": "What is GraphRAG?",
+          "answer": "Retrieval that uses a knowledge graph of entities and relations, helpful for connected or corpus-wide questions."
+        },
+        {
+          "id": "rag-18",
+          "question": "Design a document Q&A system: key ideas?",
+          "answer": "Async ingestion queue, object storage, vector and keyword indexes, permission filters, reranker, streaming answers with citations, evaluation."
+        }
+      ]
+    }
+  ]
+}
